@@ -265,9 +265,11 @@ function Slideshow({ open, slides }) {
             <Pic src={src} eager={open} fit="contain" />
           </div>
         ))}
-        <span className="v2-mono dim v2-slide-count">
-          {pad2((i % slides.length) + 1)} / {pad2(slides.length)}
-        </span>
+        {slides.length > 1 && (
+          <span className="v2-mono dim v2-slide-count">
+            {pad2((i % slides.length) + 1)} / {pad2(slides.length)}
+          </span>
+        )}
       </div>
     </div>
   )

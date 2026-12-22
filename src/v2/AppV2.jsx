@@ -131,11 +131,8 @@ export default function AppV2() {
   }, [s, lang, festival])
   const order = useMemo(() => parseOrder(s.section_order), [s.section_order])
 
-  // the about slideshow: her photo first, then pictures of her work
-  const slides = useMemo(() => {
-    const list = [s.about_image, s.hero_image, ...pieces.map((p) => p.image)].filter(Boolean)
-    return [...new Set(list)].slice(0, 10)
-  }, [s.about_image, s.hero_image, pieces])
+  // the about panel shows only her About photo (falls back to the hero photo)
+  const slides = useMemo(() => [s.about_image || s.hero_image].filter(Boolean), [s.about_image, s.hero_image])
 
   const surprise = () => {
     if (!pieces.length) return
