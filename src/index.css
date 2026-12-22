@@ -1600,3 +1600,13 @@ html[lang="hi"] .ft-tip { font-size: .95rem; }
 
 html[lang="hi"] .install-hint, html[lang="hi"] .install-done { font-size: 1rem; }
 html[lang="hi"] .install-steps li { font-size: 1.02rem; }
+/* ================= FIRST-LOAD SPLASH (before the chosen look is known) ================= */
+.root-splash {
+  position: fixed; inset: 0; background: var(--bg);
+}
+.root-splash::after {
+  content: ''; position: absolute; left: 50%; top: 50%; width: 34px; height: 34px; margin: -17px 0 0 -17px;
+  border-radius: 50%; border: 2px solid var(--line); border-top-color: var(--accent);
+  animation: root-spin .8s linear infinite;
+}
+@keyframes root-spin { to { transform: rotate(360deg); } }

@@ -319,7 +319,7 @@ export default function Campaigns({ s }) {
   const [selId, setSelId] = useState(null)
 
   const cur = campaigns.find((c) => c.id === selId) || campaigns[0]
-  const curPosts = useMemo(() => (cur ? allPosts.filter((p) => p.campaign_id === cur.id) : []), [allPosts, cur])
+  const curPosts = cur ? allPosts.filter((p) => p.campaign_id === cur.id) : []
 
   if (!cur || s.show_campaigns === 'false') return null
 

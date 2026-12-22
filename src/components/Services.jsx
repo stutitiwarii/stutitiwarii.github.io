@@ -4,6 +4,7 @@ import { useTable } from '../hooks/useSupabase'
 import { useLang } from '../i18n/context'
 import Reveal from './Reveal'
 import RevealText from './RevealText'
+import { lockScroll } from '../lib/scrollLock'
 
 // turns a long description into paragraphs + bullet points for the popup
 function parse(text = '') {
@@ -63,10 +64,14 @@ export default function Services({ s }) {
   const [open, setOpen] = useState(null)
 
   useEffect(() => {
-    document.body.style.overflow = open ? 'hidden' : ''
+    if (!open) return
+    const unlock = lockScroll()
     const onKey = (e) => e.key === 'Escape' && setOpen(null)
     window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
+    return () => {
+      unlock()
+      window.removeEventListener('keydown', onKey)
+    }
   }, [open])
 
   const label = lang === 'hi' ? 'और पढ़ें' : 'Read more'

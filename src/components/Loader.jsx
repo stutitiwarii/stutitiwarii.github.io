@@ -1,19 +1,20 @@
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { useLang } from '../i18n/context'
+import { lockScroll } from '../lib/scrollLock'
 
 export default function Loader({ name = '', ready = true, onDone }) {
   const { lang } = useLang()
   const [timeUp, setTimeUp] = useState(false)
 
   useEffect(() => {
-    document.body.style.overflow = 'hidden'
+    const unlock = lockScroll()
     const min = setTimeout(() => setTimeUp(true), 2200) // shortest time the screen stays
     const max = setTimeout(onDone, 9000) // never wait longer than this
     return () => {
       clearTimeout(min)
       clearTimeout(max)
-      document.body.style.overflow = ''
+      unlock()
     }
   }, [onDone])
 

@@ -5,6 +5,7 @@ import { useLang } from '../i18n/context'
 import Reveal from './Reveal'
 import RevealText from './RevealText'
 import YouTubePreview from './YouTubePreview'
+import { lockScroll } from '../lib/scrollLock'
 
 // pulls the file id out of a Google Drive share link
 const getDriveId = (url = '') => {
@@ -23,10 +24,14 @@ export default function Portfolio({ s }) {
 
   // lock scroll + close on Esc while popup is open
   useEffect(() => {
-    document.body.style.overflow = modal ? 'hidden' : ''
+    if (!modal) return
+    const unlock = lockScroll()
     const onKey = (e) => e.key === 'Escape' && setModal(null)
     window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
+    return () => {
+      unlock()
+      window.removeEventListener('keydown', onKey)
+    }
   }, [modal])
 
   return (

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useLang } from '../i18n/context'
+import { lockScroll } from '../lib/scrollLock'
 
 const links = [
   ['nav_about', '#about'],
@@ -36,7 +37,8 @@ export default function Navbar({ s, theme, onToggleTheme }) {
   }, [])
 
   useEffect(() => {
-    document.body.style.overflow = open ? 'hidden' : ''
+    if (!open) return
+    return lockScroll()
   }, [open])
 
   // highlight the section that is currently in the middle of the screen

@@ -2,9 +2,11 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useTable } from '../hooks/useSupabase'
 import { useLang } from '../i18n/context'
-import YouTubePreview, { getYouTubeId } from './YouTubePreview'
+import YouTubePreview from './YouTubePreview'
+import { getYouTubeId } from '../lib/youtube'
 import Reveal from './Reveal'
 import RevealText from './RevealText'
+import { lockScroll } from '../lib/scrollLock'
 
 export default function WritingSlider({ s }) {
   const { lang } = useLang()
@@ -36,10 +38,14 @@ export default function WritingSlider({ s }) {
 
   // video popup: lock page scroll, close on Esc
   useEffect(() => {
-    document.body.style.overflow = modal ? 'hidden' : ''
+    if (!modal) return
+    const unlock = lockScroll()
     const onKey = (e) => e.key === 'Escape' && setModal(null)
     window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
+    return () => {
+      unlock()
+      window.removeEventListener('keydown', onKey)
+    }
   }, [modal])
 
   if (items.length === 0 || s.show_writing === 'false') return null

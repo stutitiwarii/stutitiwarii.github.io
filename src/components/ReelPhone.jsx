@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'framer-motion'
 import { useTable } from '../hooks/useSupabase'
 import { useLang } from '../i18n/context'
-import { getYouTubeId } from './YouTubePreview'
+import { getYouTubeId } from '../lib/youtube'
 import Reveal from './Reveal'
 import RevealText from './RevealText'
 

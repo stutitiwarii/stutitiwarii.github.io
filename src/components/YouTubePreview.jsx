@@ -1,12 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { useInView } from 'framer-motion'
 import { useLang } from '../i18n/context'
-
-export function getYouTubeId(url) {
-  if (!url || typeof url !== 'string') return null
-  const m = url.match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([\w-]{11})/)
-  return m ? m[1] : null
-}
+import { getYouTubeId } from '../lib/youtube'
 
 const isTouch = () =>
   typeof window !== 'undefined' && window.matchMedia('(hover: none)').matches
@@ -20,7 +14,6 @@ export default function YouTubePreview({ url, start = 0, seconds = 6, poster, ti
   const ref = useRef(null)
   const frame = useRef(null)
   const timer = useRef(null)
-  const inView = useInView(ref, { amount: 0.75 })
   const [playing, setPlaying] = useState(false)
   const [loaded, setLoaded] = useState(false)
   const [sound, setSound] = useState(soundPref)
@@ -35,17 +28,20 @@ export default function YouTubePreview({ url, start = 0, seconds = 6, poster, ti
     setLoaded(false)
   }
   const play = () => {
-    if (!id || playing) return
+    if (!id) return
     setPlaying(true)
   }
 
   // phones: auto preview when the card is mostly on screen
   useEffect(() => {
-    if (!isTouch()) return
-    if (inView) play()
-    else stop()
+    if (!isTouch() || !ref.current) return
+    const io = new IntersectionObserver(([e]) => (e.intersectionRatio >= 0.75 ? play() : stop()), {
+      threshold: [0, 0.75],
+    })
+    io.observe(ref.current)
+    return () => io.disconnect()
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [inView])
+  }, [id])
 
   useEffect(() => () => clearTimeout(timer.current), [])
 

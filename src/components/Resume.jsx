@@ -48,7 +48,7 @@ export default function Resume({ s }) {
             <small>{t('background')}</small>
             <RevealText
               as="h2"
-              text={s.experience_title ? `${s.education_title} & ${s.experience_title}` : 'Resume'}
+              text={s.education_title && s.experience_title ? `${s.education_title} & ${s.experience_title}` : s.education_title || s.experience_title || 'Resume'}
             />
           </div>
         </Reveal>

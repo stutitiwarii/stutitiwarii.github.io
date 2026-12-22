@@ -19,7 +19,7 @@ jobs:
         run: |
           set -e
           mkdir -p backup
-          TABLES="site_settings portfolio_items services education experience skills testimonials stats gallery social_posts brands reels blogs awards writings campaigns campaign_posts"
+          TABLES="site_settings portfolio_items services education experience skills testimonials stats gallery social_posts brands reels blogs awards writings campaigns campaign_posts festivals cta_prompts"
           failed=0
           echo "### Content backup" >> "$GITHUB_STEP_SUMMARY"
           for t in $TABLES; do

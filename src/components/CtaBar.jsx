@@ -5,6 +5,7 @@ import { useTable } from '../hooks/useSupabase'
 import { useLang } from '../i18n/context'
 import useActiveSection from '../hooks/useActiveSection'
 import { labelFor } from '../i18n/sections'
+import { lockScroll } from '../lib/scrollLock'
 
 const SKIP = new Set(['top', 'contact'])
 const KEY = 'cta-closed'
@@ -41,11 +42,11 @@ export default function CtaBar({ s, show }) {
   // enquiry box: lock page scroll, Esc closes
   useEffect(() => {
     if (!ctx) return
-    document.body.style.overflow = 'hidden'
+    const unlock = lockScroll()
     const onKey = (e) => e.key === 'Escape' && setCtx(null)
     window.addEventListener('keydown', onKey)
     return () => {
-      document.body.style.overflow = ''
+      unlock()
       window.removeEventListener('keydown', onKey)
     }
   }, [ctx])
@@ -59,16 +60,16 @@ export default function CtaBar({ s, show }) {
     }
   }
 
- const openForm = (p) => {
-  if (!p) return
-  setForm({ name: '', email: '', message: p.prefill || '', website: '' })
-  setStatus({ type: '', text: '' })
-  setCtx({
-    section: p.section,
-    label: labelFor(p.section, lang),
-    labelEn: labelFor(p.section, 'en'),
-  })
-}
+  const openForm = (p) => {
+    if (!p) return
+    setForm({ name: '', email: '', message: p.prefill || '', website: '' })
+    setStatus({ type: '', text: '' })
+    setCtx({
+      section: p.section,
+      label: labelFor(p.section, lang),
+      labelEn: labelFor(p.section, 'en'),
+    })
+  }
 
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.value })
 
@@ -135,7 +136,7 @@ export default function CtaBar({ s, show }) {
               transition={{ duration: 0.35 }}
             >
               <span className="cta-msg">{prompt.message}</span>
-              <button type="button" className="cta-go" onClick={openForm}>
+              <button type="button" className="cta-go" onClick={() => openForm(prompt)}>
                 {prompt.button || (hi ? 'पूछताछ' : 'Enquire')}
               </button>
               <button type="button" className="cta-x" onClick={dismiss} aria-label="Close">✕</button>

@@ -4,6 +4,7 @@ import { useTable } from '../hooks/useSupabase'
 import { useLang } from '../i18n/context'
 import Reveal from './Reveal'
 import RevealText from './RevealText'
+import { lockScroll } from '../lib/scrollLock'
 
 // spreads n points evenly over a sphere
 function spherePoints(n) {
@@ -173,10 +174,14 @@ export default function BrandGlobe({ s }) {
 
   // popup: lock page scroll, close on Esc
   useEffect(() => {
-    document.body.style.overflow = open ? 'hidden' : ''
+    if (!open) return
+    const unlock = lockScroll()
     const onKey = (e) => e.key === 'Escape' && setOpen(null)
     window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
+    return () => {
+      unlock()
+      window.removeEventListener('keydown', onKey)
+    }
   }, [open])
 
   const onDown = (e) => {

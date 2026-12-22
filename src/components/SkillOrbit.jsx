@@ -20,18 +20,19 @@ export default function SkillOrbit({ s }) {
     const count = n <= 8 ? 2 : n <= 18 ? 3 : 4
     const diam = LAYOUTS[count]
     const total = diam.reduce((a, b) => a + b, 0)
-    let at = 0
+    // where each ring starts in the list (worked out up front, no running counter)
+    const takes = diam.map((d) => Math.round((n * d) / total))
+    const starts = takes.map((_, i) => takes.slice(0, i).reduce((a, b) => a + b, 0))
     return diam
       .map((d, i) => {
-        const take = i === diam.length - 1 ? n - at : Math.round((n * d) / total)
-        const items = list.slice(at, at + take)
-        at += take
-        return { d, t: DURATIONS[i], rev: i % 2 === 1, items }
+        const start = starts[i]
+        const end = i === diam.length - 1 ? n : start + takes[i]
+        return { d, t: DURATIONS[i], rev: i % 2 === 1, items: list.slice(start, end) }
       })
       .filter((r) => r.items.length > 0)
   }, [list])
 
-    if (list.length === 0 || s.show_orbit === 'false') return null
+  if (list.length === 0 || s.show_orbit === 'false') return null
 
   const num = Number(s.orbit_speed)
   const speed = s.orbit_speed === undefined || s.orbit_speed === '' || !Number.isFinite(num) ? 1 : num
