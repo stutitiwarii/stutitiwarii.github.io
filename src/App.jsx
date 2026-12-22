@@ -6,6 +6,7 @@ import { greetingFor } from './i18n/greeting'
 import { PRESETS, loadFonts } from './presets'
 import { okHex } from './festivals'
 import useSmoothScroll from './hooks/useSmoothScroll'
+import { themeChoice } from './lib/themeChoice'
 import useTheme from './hooks/useTheme'
 import useFestival from './hooks/useFestival'
 import Loader from './components/Loader'
@@ -33,7 +34,7 @@ export default function App() {
   const status = useDataStatus()
   const [loaded, setLoaded] = useState(false)
   const finish = useCallback(() => setLoaded(true), [])
-  const [theme, toggleTheme] = useTheme(s.default_theme, s.theme_auto !== 'false')
+  const [theme, toggleTheme] = useTheme(...themeChoice(s))
   const festival = useFestival(s)
 
   useSmoothScroll()

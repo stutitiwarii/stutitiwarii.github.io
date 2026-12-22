@@ -364,7 +364,7 @@ export const SETTING_GROUPS = [
 
 // handled on the Design page instead
 export const DESIGN_KEYS = new Set([
-  'site_design', 'style_preset', 'default_theme', 'theme_auto', 'section_order',
+  'site_design', 'style_preset', 'site_theme', 'default_theme', 'theme_auto', 'section_order',
   'bg_color', 'text_color', 'accent_color', 'light_bg_color', 'light_text_color', 'light_accent_color',
   'v2_paper', 'v2_ink', 'v2_accent', 'v2_dark_paper', 'v2_dark_ink', 'v2_title', 'v2_tagline', 'v2_place', 'v2_timezone',
   'festivals_on',

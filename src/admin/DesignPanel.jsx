@@ -138,8 +138,11 @@ export default function DesignPanel({ toast }) {
             value={v.style_preset || 'classic'}
             onChange={set('style_preset')}
           />
-          <Field field={{ key: 'default_theme', label: 'Default mode', type: 'select', options: ['dark', 'light'] }} value={v.default_theme || 'dark'} onChange={set('default_theme')} />
-          <Field field={{ key: 'theme_auto', label: "Follow the visitor's phone/computer light or dark setting", type: 'bool', asText: true }} value={v.theme_auto ?? 'true'} onChange={set('theme_auto')} />
+          <Field
+            field={{ key: 'site_theme', label: 'Light or dark when the site opens', type: 'select', options: ['light', 'dark', 'auto'], hint: "auto = follow the visitor's phone/computer setting" }}
+            value={v.site_theme || 'light'}
+            onChange={set('site_theme')}
+          />
           <Field field={{ key: 'show_theme_toggle', label: 'Show the light/dark button', type: 'bool', asText: true }} value={v.show_theme_toggle ?? 'true'} onChange={set('show_theme_toggle')} />
           <Field field={{ key: 'show_lang_toggle', label: 'Show the English/Hindi button', type: 'bool', asText: true }} value={v.show_lang_toggle ?? 'true'} onChange={set('show_lang_toggle')} />
           <Field field={{ key: 'festivals_on', label: 'Festival themes', type: 'bool', asText: true }} value={v.festivals_on ?? 'false'} onChange={set('festivals_on')} />

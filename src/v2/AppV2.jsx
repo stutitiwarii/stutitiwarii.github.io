@@ -4,6 +4,7 @@ import { useLang } from '../i18n/context'
 import { greetingFor } from '../i18n/greeting'
 import { loadFonts } from '../presets'
 import { okHex } from '../festivals'
+import { themeChoice } from '../lib/themeChoice'
 import useTheme from '../hooks/useTheme'
 import useFestival from '../hooks/useFestival'
 import WhatsAppButton from '../components/WhatsAppButton'
@@ -31,7 +32,7 @@ export default function AppV2() {
   const { lang } = useLang()
   const hi = lang === 'hi'
   const status = useDataStatus()
-  const [theme, toggleTheme] = useTheme(s.default_theme || 'light', s.theme_auto === 'true')
+  const [theme, toggleTheme] = useTheme(...themeChoice(s))
   const festival = useFestival(s)
   const ready = useUI((x) => x.ready)
   const story = useUI((x) => x.story)
